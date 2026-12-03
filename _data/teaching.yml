@@ -1,0 +1,60 @@
+# =====================================================================
+#  Teaching page data  ->  rendered by _pages/teaching.html  (URL: /teaching/)
+#
+#  How to update:
+#   * New semester of a current course: add a line to its "terms" list.
+#     "start" is "YYYY-MM" (Spring = "YYYY-01", Fall = "YYYY-08").
+#     Terms that start after today get an "Upcoming" tag automatically.
+#     Add "students:" once enrollment is known; the totals at the top of
+#     the page are added up from these numbers.
+#   * Optional per course: syllabus: "/files/ABE3413_syllabus.pdf"
+#   * Any text field accepts Markdown: **bold**, [link](https://...).
+# =====================================================================
+
+courses:
+  - code: "ABE 4423/6423"
+    title: "Measurement and Control in Biological Systems"
+    level: "Undergraduate/Graduate"
+    credits: 3
+    format: "2 h lecture + 2 h lab per week"
+    description: "Theory and hands-on application of automated measurement and control systems for the biological sciences."
+    prereq: "ABE 3413 or graduate standing"
+    terms:
+      - name: "Spring 2027"
+        start: "2027-01"
+      - name: "Spring 2026"
+        start: "2026-01"
+        students: 44
+
+  - code: "ABE 3413"
+    title: "Bioinstrumentation I"
+    level: "Undergraduate"
+    credits: 3
+    format: "2 h lecture + 2 h lab per week"
+    description: "Applied circuit analysis, electrodes and transducers, stress, strain, and temperature measurement, human physiology, and digital and programmable instrumentation."
+    prereq: "PH 2223 or equivalent"
+    terms:
+      - name: "Fall 2026"
+        start: "2026-08"
+        students: 73
+      - name: "Fall 2025"
+        start: "2025-08"
+        students: 45
+
+previous:
+  - when: "Jul 2024"
+    role: "Co-instructor"
+    title: "Large Language Models and Foundation Models in Agriculture: Bridging Theory and Practice"
+    org: "ASABE Continuing Professional Development (CPD) course, 4-hour session"
+    students: 25
+    unit: "participants"
+  - when: "Fall 2023"
+    role: "Co-instructor"
+    title: "CS 6501: Smart and Healthy Buildings"
+    org: "Department of Computer Science, University of Virginia"
+    students: 27
+  - when: "Spring 2021"
+    role: "Teaching Assistant"
+    title: "ME 451: Control Systems"
+    org: "Department of Mechanical Engineering, Michigan State University"
+    students: 40
