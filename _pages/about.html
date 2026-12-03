@@ -1,0 +1,170 @@
+---
+permalink: /
+title: "Dr. Dong Chen"
+excerpt: "About me"
+author_profile: true
+redirect_from:
+  - /about/
+  - /about.html
+---
+{%- comment -%}
+  Homepage. News, research areas and header figures live in
+  _data/home.yml; the About text is below. No JavaScript is needed:
+  the news filters are plain CSS (radio buttons).
+{%- endcomment -%}
+{%- assign h = site.data.home -%}
+{%- assign months = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," -%}
+{%- assign recent = h.recent_news | default: 8 -%}
+<style>
+.hp{--m:#5d1725;--m2:#8a2b3c;--tint:#f8f1f2;--line:#e8dfe0;--mut:#6b7176}
+.hp p{margin:0 0 .9em}
+.hp a{color:var(--m2)}
+.hp h2.hp-h2{color:var(--m);margin-top:1.7em}
+/* header card */
+.hp-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.4em;background:var(--tint);border-radius:12px;padding:1.4em 1.5em;margin-bottom:.6em}
+.hp .hp-role{font-size:1.15em;font-weight:700;color:var(--m);margin:0 0 .25em}
+.hp .hp-aff{margin:0 0 .8em;line-height:1.5}
+.hp-aff a{color:#333;text-decoration:none;border-bottom:1px solid var(--line)}
+.hp-aff a:hover{border-bottom-color:var(--m)}
+.hp .hp-contact{font-size:.85em;color:#444;margin:0 0 1em;line-height:1.7}
+.hp-contact i{color:var(--m);width:1.2em}
+.hp .hp-btns{margin:0;display:flex;flex-wrap:wrap;gap:.5em}
+.hp .hp-btn{display:inline-flex;align-items:center;gap:.4em;padding:.42em .75em;border-radius:6px;font-size:.78em;font-weight:600;text-decoration:none;background:#fff;color:var(--m);border:1px solid var(--line)}
+.hp .hp-btn:hover{border-color:var(--m)}
+.hp .hp-btn.hp-pri{background:var(--m);color:#fff;border-color:var(--m)}
+.hp .hp-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.6em;align-content:center}
+.hp .hp-stats li{margin:0;background:#fff;border-radius:10px;padding:.75em .9em;border:1px solid var(--line)}
+.hp-stats a{text-decoration:none;color:inherit;display:block}
+.hp-stats b{display:block;font-size:1.55em;line-height:1.1;color:var(--m);font-variant-numeric:tabular-nums}
+.hp-stats span{display:block;font-size:.72em;line-height:1.3;color:var(--mut);margin-top:.2em}
+/* research */
+.hp-fig{margin:0 0 1.2em;border:1px solid var(--line);border-radius:12px;padding:.8em;background:#fff}
+.hp-fig img{display:block;width:100%;height:auto;margin:0}
+.hp-areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em}
+.hp-area:last-child:nth-child(odd){grid-column:1/-1}
+.hp-area{border:1px solid var(--line);border-radius:12px;padding:1.1em 1.2em;background:linear-gradient(180deg,var(--tint),#fff 70%)}
+.hp .hp-area h3{margin:0 0 .5em;font-size:1em;color:var(--m);display:flex;gap:.55em;align-items:baseline;line-height:1.3}
+.hp-area h3 i{font-size:.95em;flex:none}
+.hp .hp-area p{font-size:.85em;line-height:1.5;color:#444;margin:0 0 .6em}
+.hp .hp-area .hp-key{font-size:.78em;color:var(--mut);margin:0}
+.hp-key b{color:#333}
+.hp-key a{white-space:nowrap}
+/* news list */
+.hp .hp-list{list-style:none;margin:0;padding:0}
+.hp .hp-list li{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:.9em;padding:.65em 0;margin:0;border-bottom:1px dashed var(--line);font-size:.85em;line-height:1.5}
+.hp .hp-list li:last-child{border-bottom:0}
+.hp-when{color:var(--mut);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hp-tag{display:inline-block;font-size:.75em;font-weight:700;line-height:1.5;padding:0 .5em;border-radius:4px;background:#eceeef;color:#444;margin-right:.45em;vertical-align:.1em;white-space:nowrap}
+.hp-t-paper{background:#e4f3e8;color:#1e6b3a}
+.hp-t-funding{background:#e2edfa;color:#1d4f91}
+.hp-t-award{background:#fbe9c6;color:#7a4a00}
+.hp-t-talk{background:#e0f2f1;color:#0f5f5a}
+.hp-t-service{background:#f0e7f5;color:#64287d}
+.hp-t-lab,.hp-t-milestone{background:var(--tint);color:var(--m)}
+/* news filters (CSS only) */
+.hp-news{display:flex;flex-wrap:wrap;gap:.4em}
+.hp .hp-r{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.hp label.hp-chip{display:inline-block;margin:0;padding:.3em .8em;border-radius:999px;border:1px solid var(--line);font-size:.78em;font-weight:600;color:#555;cursor:pointer;background:#fff;user-select:none}
+.hp-r:checked+.hp-chip{background:var(--m);border-color:var(--m);color:#fff}
+.hp-r:focus-visible+.hp-chip{outline:2px solid var(--m);outline-offset:2px}
+.hp-news>.hp-list{order:2;width:100%;margin-top:.5em;border-top:1px solid var(--line)}
+.hp .hp-list li.hp-old{display:none}
+.hp-more:checked~.hp-list li.hp-old,.hp-r:not(.nf-all):checked~.hp-list li.hp-old{display:grid}
+.nf-paper:checked~.hp-list li:not(.n-paper),.nf-funding:checked~.hp-list li:not(.n-funding),.nf-award:checked~.hp-list li:not(.n-award),.nf-talk:checked~.hp-list li:not(.n-talk),.nf-service:checked~.hp-list li:not(.n-service),.nf-lab:checked~.hp-list li:not(.n-lab){display:none!important}
+.hp label.hp-morebtn{order:3;margin:.4em 0 0;font-size:.82em;font-weight:600;color:var(--m2);cursor:pointer;padding:.3em 0}
+.hp-more:checked+.hp-morebtn,.hp-r:not(.nf-all):checked~.hp-morebtn{display:none}
+/* join */
+.hp-join{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1em;align-items:center;background:var(--m);color:#fff;border-radius:12px;padding:1.2em 1.4em;margin:2em 0 1.5em}
+.hp-join>i{font-size:1.8em;color:#f2c766}
+.hp .hp-join p{margin:0;font-size:.88em;line-height:1.5}
+.hp-join strong{font-size:1.1em}
+.hp .hp-join a{background:#fff;color:var(--m);padding:.5em 1em;border-radius:6px;font-weight:700;font-size:.82em;text-decoration:none;white-space:nowrap}
+.hp-visits{display:flex;justify-content:center;margin-top:1.5em}
+@media (max-width:640px){
+  .hp-hero{grid-template-columns:minmax(0,1fr);padding:1.1em}
+  .hp-areas{grid-template-columns:minmax(0,1fr)}
+  .hp .hp-list li{grid-template-columns:minmax(0,1fr);gap:.15em}
+  .hp-join{grid-template-columns:minmax(0,1fr);text-align:left}
+  .hp-join>i{display:none}
+}
+</style>
+
+<div class="hp">
+
+<div class="hp-hero">
+<div>
+<p class="hp-role">Assistant Professor (tenure-track)</p>
+<p class="hp-aff"><a href="https://www.abe.msstate.edu/">Agricultural &amp; Biological Engineering</a><br><a href="https://www.msstate.edu/">Mississippi State University</a></p>
+<p class="hp-contact"><i class="fas fa-phone" aria-hidden="true"></i> 662-325-8279<br><i class="fas fa-envelope" aria-hidden="true"></i> dc2528 at msstate dot edu<br><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Starkville, MS, USA</p>
+<p class="hp-btns">
+<a class="hp-btn hp-pri" href="{{ site.baseurl }}/cv/"><i class="fas fa-file-alt" aria-hidden="true"></i> CV</a>
+<a class="hp-btn" href="{{ site.baseurl }}/publications/"><i class="fas fa-book" aria-hidden="true"></i> Publications</a>
+<a class="hp-btn" href="{{ site.baseurl }}/markdown/"><i class="fas fa-users" aria-hidden="true"></i> Group</a>
+<a class="hp-btn" href="{{ site.author.googlescholar }}"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Scholar</a>
+</p>
+</div>
+<ul class="hp-stats">
+{%- for s in h.stats -%}
+<li>{% if s.url %}<a href="{{ s.url }}">{% endif %}<b>{{ s.value }}</b><span>{{ s.label }}</span>{% if s.url %}</a>{% endif %}</li>
+{%- endfor -%}
+</ul>
+</div>
+
+<h2 class="hp-h2">About Me</h2>
+<p>Hello! I am a tenure-track assistant professor of Agricultural and Biological Engineering at Mississippi State University (MSU) starting in Fall 2024. Before coming to MSU, I served as a Postdoc Fellow at the University of Virginia (UVA), affiliated with both the <a href="https://environment.virginia.edu/">Environmental Institute</a> and <a href="https://engineering.virginia.edu/link-lab">Link Lab</a> mentored by Drs. <a href="https://engineering.virginia.edu/faculty/arsalan-heydarian">Arsalan Heydarian</a> and <a href="https://engineering.virginia.edu/faculty/brad-campbell">Brad Campbell</a>. I earned my Ph.D. in Electrical and Computer Engineering from Michigan State University in 2023, guided by Dr. <a href="https://www.egr.msu.edu/rival/">Zhaojian Li</a>. Before that, I obtained my B.Eng. degree from the Department of Mechanical Engineering, University of Electronic Science and Technology of China (UESTC) in June 2017.</p>
+<p>My research interests lie in robotics, control, and artificial intelligence, with particular emphasis on their applications in autonomous systems, smart agriculture, and intelligent robotic perception and manipulation.</p>
+
+<h2 class="hp-h2">Research</h2>
+<figure class="hp-fig"><img src="https://raw.githubusercontent.com/DongChen06/DongChen06.github.io/master/_pages/research_agenda.png" alt="Research agenda: agriculture and robotics meet in AI, linking AI models, robot design and control, and agricultural systems" loading="lazy"></figure>
+<div class="hp-areas">
+{%- for r in h.research %}
+<div class="hp-area">
+<h3>{% if r.icon %}<i class="{{ r.icon }}" aria-hidden="true"></i>{% endif %}{{ r.title }}</h3>
+<p>{{ r.text }}</p>
+{%- if r.pubs %}<p class="hp-key"><b>Representative publications:</b> {{ r.pubs | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>{% endif %}
+</div>
+{%- endfor %}
+</div>
+
+<h2 class="hp-h2">News</h2>
+<div class="hp-news">
+<input type="radio" class="hp-r nf-all" name="nf" id="nf-all" checked><label class="hp-chip" for="nf-all">All</label>
+<input type="radio" class="hp-r nf-paper" name="nf" id="nf-paper"><label class="hp-chip" for="nf-paper">Papers</label>
+<input type="radio" class="hp-r nf-funding" name="nf" id="nf-funding"><label class="hp-chip" for="nf-funding">Funding</label>
+<input type="radio" class="hp-r nf-award" name="nf" id="nf-award"><label class="hp-chip" for="nf-award">Awards</label>
+<input type="radio" class="hp-r nf-talk" name="nf" id="nf-talk"><label class="hp-chip" for="nf-talk">Talks</label>
+<input type="radio" class="hp-r nf-service" name="nf" id="nf-service"><label class="hp-chip" for="nf-service">Service</label>
+<input type="radio" class="hp-r nf-lab" name="nf" id="nf-lab"><label class="hp-chip" for="nf-lab">Lab</label>
+{%- assign total = h.news | size -%}
+{%- if total > recent %}
+<input type="checkbox" class="hp-r hp-more" id="hp-more"><label class="hp-morebtn" for="hp-more">Show all {{ total }} news items <i class="fas fa-chevron-down" aria-hidden="true"></i></label>
+{%- endif %}
+<ul class="hp-list">
+{%- for n in h.news -%}
+{%- assign d = n.date | split: "-" -%}
+<li class="n-{{ n.type }}{% if forloop.index > recent %} hp-old{% endif %}"><span class="hp-when">{% if d.size > 1 %}{% assign mi = d[1] | plus: 0 | minus: 1 %}{{ months[mi] }} {% endif %}{{ d[0] }}</span><div>
+{%- case n.type -%}
+{%- when "paper" -%}<span class="hp-tag hp-t-paper">Paper</span>
+{%- when "funding" -%}<span class="hp-tag hp-t-funding">Funding</span>
+{%- when "award" -%}<span class="hp-tag hp-t-award">Award</span>
+{%- when "talk" -%}<span class="hp-tag hp-t-talk">Talk</span>
+{%- when "service" -%}<span class="hp-tag hp-t-service">Service</span>
+{%- when "lab" -%}<span class="hp-tag hp-t-lab">Lab</span>
+{%- when "milestone" -%}<span class="hp-tag hp-t-milestone">Milestone</span>
+{%- endcase -%}
+{{ n.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</div></li>
+{%- endfor -%}
+</ul>
+</div>
+
+<div class="hp-join">
+<i class="fas fa-user-graduate" aria-hidden="true"></i>
+<p><strong>Join our group</strong><br>We are looking for motivated Ph.D., M.S., and undergraduate students and remote interns interested in AI, robotics, and agriculture.</p>
+<a href="{{ site.baseurl }}/markdown/">Meet the team <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+</div>
+
+<div class="hp-visits">
+<script type="text/javascript" id="clustrmaps" src="//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=300&t=tt&d=SwUv9j7dZkNLy25NFF2QqQ3t7PxjENqQJIJ1Qcc3hPY&co=2d78ad&cmo=3acc3a&cmn=ff5353&ct=ffffff"></script>
+</div>
+
+</div>
