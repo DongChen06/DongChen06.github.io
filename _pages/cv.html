@@ -1,0 +1,106 @@
+---
+title: "Biography"
+permalink: /cv/
+author_profile: true
+redirect_from:
+  - /resume
+---
+{%- comment -%}
+  CV page. All content lives in _data/cv.yml; this file only lays it out.
+{%- endcomment -%}
+{%- assign cv = site.data.cv -%}
+<style>
+.cv{--m:#5d1725;--m2:#8a2b3c;--tint:#f8f1f2;--line:#e8dfe0;--mut:#6b7176}
+.cv p{margin:0 0 .9em}
+.cv a{color:var(--m2)}
+.cv h2.cv-h2{color:var(--m);margin-top:1.6em;scroll-margin-top:1em;display:flex;align-items:center;gap:.5em}
+.cv h2.cv-h2 i{font-size:.8em}
+/* top bar */
+.cv-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8em;background:var(--tint);border-radius:12px;padding:.9em 1.1em;margin:.4em 0 .6em}
+.cv-nav{display:flex;flex-wrap:wrap;gap:.4em}
+.cv .cv-nav a{display:inline-block;padding:.3em .8em;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.78em;font-weight:600;color:#444;text-decoration:none}
+.cv .cv-nav a:hover{border-color:var(--m);color:var(--m)}
+.cv-btns{display:flex;flex-wrap:wrap;gap:.45em}
+.cv .cv-btn{display:inline-flex;align-items:center;gap:.4em;padding:.42em .8em;border-radius:6px;font-size:.78em;font-weight:600;text-decoration:none;background:#fff;color:var(--m);border:1px solid var(--line)}
+.cv .cv-btn:hover{border-color:var(--m)}
+.cv .cv-btn.cv-pri{background:var(--m);border-color:var(--m);color:#fff}
+/* timeline lists */
+.cv .cv-list{list-style:none;margin:0;padding:0}
+.cv .cv-list li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:1em;padding:.7em 0;margin:0;border-bottom:1px dashed var(--line);font-size:.88em;line-height:1.5}
+.cv .cv-list li:last-child{border-bottom:0}
+.cv-when{color:var(--mut);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cv-title{font-weight:600;color:#222}
+.cv-org{color:#444}
+.cv-note{color:var(--mut);font-size:.92em}
+.cv-tag{display:inline-block;font-size:.75em;font-weight:700;line-height:1.5;padding:0 .5em;border-radius:4px;margin-right:.45em;vertical-align:.1em;white-space:nowrap;background:var(--tint);color:var(--m)}
+.cv-tag-panel{background:#e2edfa;color:#1d4f91}
+.cv-tag-leadership{background:#fbe9c6;color:#7a4a00}
+.cv-tag-session-chair{background:#f0e7f5;color:#64287d}
+/* reviewer + memberships */
+.cv h3.cv-h3{font-size:.95em;color:var(--m);margin:1.4em 0 .6em}
+.cv-rev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9em}
+.cv-box{border:1px solid var(--line);border-radius:12px;padding:.9em 1.1em;background:linear-gradient(180deg,var(--tint),#fff 60%)}
+.cv-box:last-child:nth-child(odd){grid-column:1/-1}
+.cv .cv-box h4{margin:0 0 .55em;font-size:.85em;color:var(--m);display:flex;justify-content:space-between;gap:.5em}
+.cv-box h4 span{color:var(--mut);font-weight:600}
+.cv .cv-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35em}
+.cv .cv-chips li{margin:0;font-size:.76em;line-height:1.35;padding:.25em .6em;border-radius:6px;background:#fff;border:1px solid var(--line);color:#333}
+.cv .cv-mem li{font-size:.8em;padding:.35em .75em}
+@media (max-width:640px){
+  .cv .cv-list li{grid-template-columns:minmax(0,1fr);gap:.1em}
+  .cv-when br{display:none}
+  .cv-rev{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+
+<div class="cv">
+
+<div class="cv-top">
+<nav class="cv-nav" aria-label="CV sections">
+<a href="#education">Education</a><a href="#experience">Experience</a><a href="#honors">Honors &amp; Awards</a><a href="#service">Service</a><a href="#memberships">Memberships</a>
+</nav>
+<div class="cv-btns">
+{%- if cv.pdf and cv.pdf != "" %}<a class="cv-btn cv-pri" href="{{ site.baseurl }}{{ cv.pdf }}"><i class="fas fa-file-pdf" aria-hidden="true"></i> Download CV</a>{% endif -%}
+<a class="cv-btn" href="{{ site.baseurl }}/publications/"><i class="fas fa-book" aria-hidden="true"></i> Publications</a>
+<a class="cv-btn" href="{{ site.author.googlescholar }}"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Scholar</a>
+</div>
+</div>
+
+{%- assign sections = "education:Education:fa-graduation-cap;experience:Professional Experience:fa-briefcase;honors:Honors & Awards:fa-trophy;service:Professional Service:fa-hands-helping" | split: ";" -%}
+{%- for sec in sections -%}
+{%- assign kv = sec | split: ":" -%}
+{%- assign items = cv[kv[0]] -%}
+{%- if items.size > 0 %}
+<h2 class="cv-h2" id="{{ kv[0] }}"><i class="fas {{ kv[2] }}" aria-hidden="true"></i>{{ kv[1] }}</h2>
+<ul class="cv-list">
+{%- for e in items -%}
+<li><span class="cv-when">{% if e.when.size > 12 %}{{ e.when | replace: " – ", " –<br> " }}{% else %}{{ e.when }}{% endif %}</span><div>
+{%- if e.type %}{% assign tslug = e.type | downcase | replace: " ", "-" %}<span class="cv-tag cv-tag-{{ tslug }}">{{ e.type }}</span>{% endif -%}
+<span class="cv-title">{{ e.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>
+{%- if e.org %}<br><span class="cv-org">{{ e.org | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>{% endif -%}
+{%- if e.note %}<br><span class="cv-note">{{ e.note | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>{% endif -%}
+</div></li>
+{%- endfor -%}
+</ul>
+{%- endif -%}
+{%- endfor %}
+
+{%- if cv.reviewer.size > 0 %}
+<h3 class="cv-h3">Journal &amp; Conference Reviewer</h3>
+<div class="cv-rev">
+{%- for g in cv.reviewer %}
+<div class="cv-box"><h4>{{ g.area }} <span>{{ g.venues | size }}</span></h4><ul class="cv-chips">
+{%- for v in g.venues -%}<li>{{ v }}</li>{%- endfor -%}
+</ul></div>
+{%- endfor %}
+</div>
+{%- endif %}
+
+{%- if cv.memberships.size > 0 %}
+<h2 class="cv-h2" id="memberships"><i class="fas fa-id-card" aria-hidden="true"></i>Professional Memberships</h2>
+<ul class="cv-chips cv-mem">
+{%- for m in cv.memberships -%}<li>{{ m }}</li>{%- endfor -%}
+</ul>
+{%- endif %}
+
+</div>
