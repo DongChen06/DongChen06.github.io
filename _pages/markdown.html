@@ -1,0 +1,214 @@
+---
+permalink: /markdown/
+title: "TEAM MEMBERS"
+author_profile: true
+redirect_from:
+  - /md/
+  - /markdown.html
+---
+{%- comment -%}
+  Group page. All student content lives in _data/group.yml; this file only
+  lays it out. No JavaScript: tabs are plain CSS (radio buttons), so it works
+  with the theme's "compress" layout and on GitHub Pages as-is.
+{%- endcomment -%}
+{%- assign g = site.data.group -%}
+{%- assign months = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," -%}
+{%- assign now = site.time | date: "%Y-%m" -%}
+<style>
+.grp{--m:#5d1725;--m2:#8a2b3c;--tint:#f8f1f2;--line:#e8dfe0;--mut:#6b7176}
+.grp p{margin:0 0 .9em}
+.grp h2.grp-h2{color:var(--m);margin-top:1.6em}
+.grp h3.grp-sub{color:var(--m);font-size:1.05em;margin:1.4em 0 .8em;text-transform:none}
+.grp a{color:var(--m2)}
+.grp-lede{background:var(--tint);border-radius:10px;padding:1em 1.2em}
+/* team highlights */
+.grp .grp-team{list-style:none;margin:0 0 1em;padding:0;display:grid;gap:.7em}
+.grp .grp-team li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:.9em;align-items:start;border-radius:10px;padding:1em 1.2em;margin:0;background:var(--tint);font-size:.9em;line-height:1.45}
+.grp .grp-team li:first-child{background:var(--m);color:#fff}
+.grp-team .fa-trophy{font-size:1.7em;color:var(--m);margin-top:.1em}
+.grp-team li:first-child .fa-trophy{color:#f2c766}
+.grp-team strong{font-size:1.1em}
+.grp-team .grp-meta{opacity:.85}
+/* quick links */
+.grp-jump{display:flex;flex-wrap:wrap;gap:.8em 1em;margin:.4em 0 1.4em}
+.grp .grp-jump a{display:flex;flex-direction:column;align-items:center;gap:.35em;width:76px;text-align:center;text-decoration:none;color:#333;font-size:.78em;font-weight:600;line-height:1.2}
+.grp .grp-jump img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--line);margin:0;transition:border-color .15s}
+.grp .grp-jump a:hover img,.grp .grp-jump a:focus-visible img{border-color:var(--m)}
+/* student card */
+.grp-card{border:1px solid var(--line);border-radius:12px;margin:0 0 1.4em;overflow:hidden;background:#fff;scroll-margin-top:1em}
+.grp-head{display:grid;grid-template-columns:132px minmax(0,1fr);gap:1.2em;padding:1.2em;background:linear-gradient(180deg,var(--tint),#fff)}
+.grp .grp-photo{width:132px;height:165px;object-fit:cover;border-radius:8px;display:block;margin:0;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.grp .grp-name{margin:0 0 .15em;font-size:1.3em;color:var(--m);line-height:1.2}
+.grp .grp-role{margin:0 0 .6em;font-weight:600;font-size:.88em;color:#333}
+.grp .grp-bg,.grp .grp-focus{margin:0 0 .35em;font-size:.85em;line-height:1.45;color:#444}
+.grp-focus span{font-weight:600;color:var(--m)}
+.grp .grp-links{margin:.6em 0 0;font-size:.82em;display:flex;flex-wrap:wrap;gap:.3em 1em}
+.grp-links a{text-decoration:none;white-space:nowrap}
+/* tabs (CSS only) */
+.grp-tabs{display:flex;flex-wrap:wrap;padding:0 1.2em;border-top:1px solid var(--line)}
+.grp .grp-r{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.grp label.grp-tab{display:inline-flex;align-items:center;gap:.4em;margin:0 1.4em 0 0;padding:.75em 0 .6em;font-size:.85em;font-weight:600;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;user-select:none}
+.grp-tab b{font-weight:700;font-size:.85em;background:#eceeef;color:#555;border-radius:9px;padding:.05em .5em;min-width:1.6em;text-align:center}
+.grp-r:checked+.grp-tab{color:var(--m);border-bottom-color:var(--m)}
+.grp-r:checked+.grp-tab b{background:var(--m);color:#fff}
+.grp-r:focus-visible+.grp-tab{outline:2px solid var(--m);outline-offset:3px}
+.grp-panel{display:none;width:100%;border-top:1px solid var(--line);padding:.3em 0 .6em}
+.grp-r-pb:checked~.grp-panel-pb,.grp-r-cf:checked~.grp-panel-cf,.grp-r-aw:checked~.grp-panel-aw{display:block}
+/* item lists */
+.grp .grp-list{list-style:none;margin:0;padding:0}
+.grp .grp-list li{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:.9em;padding:.65em 0;margin:0;border-bottom:1px dashed var(--line);font-size:.85em;line-height:1.45}
+.grp .grp-list li:last-child{border-bottom:0}
+.grp-when{color:var(--mut);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.grp-title{font-weight:600;color:#222}
+.grp-title a{color:#222;text-decoration-color:var(--line)}
+.grp-auth{color:#555}
+.grp-auth strong{color:#111}
+.grp-venue{color:var(--m2)}
+.grp-sub2{color:#555}
+.grp-tag{display:inline-block;font-size:.75em;font-weight:700;line-height:1.5;padding:0 .5em;border-radius:4px;background:#eceeef;color:#444;margin-right:.4em;vertical-align:.1em;white-space:nowrap;font-style:normal}
+.grp-tag-journal{background:#e2edfa;color:#1d4f91}
+.grp-tag-conference{background:#e4f3e8;color:#1e6b3a}
+.grp-tag-review{background:#fdf1d6;color:#7d5200}
+.grp-tag-presentation,.grp-tag-poster{background:#f0e7f5;color:#64287d}
+.grp-tag-up{background:var(--m);color:#fff}
+.grp-tag-team{background:var(--tint);color:var(--m)}
+/* alumni */
+.grp-alumni{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1em}
+.grp-alum{border:1px solid var(--line);border-radius:12px;padding:1em;display:grid;grid-template-columns:72px minmax(0,1fr);gap:.9em;align-items:start}
+.grp .grp-alum img{width:72px;height:72px;border-radius:50%;object-fit:cover;margin:0}
+.grp .grp-alum h4{margin:0 0 .2em;font-size:1em;color:var(--m)}
+.grp .grp-alum p{margin:0 0 .25em;font-size:.82em;line-height:1.4;color:#444}
+.grp .grp-alum .grp-now{color:var(--m);font-weight:600}
+.grp .grp-alum .grp-list{grid-column:1/-1;border-top:1px solid var(--line)}
+.grp .grp-alum .grp-list li{font-size:.8em;grid-template-columns:3.2em minmax(0,1fr)}
+@media (max-width:560px){
+  .grp-head{grid-template-columns:92px minmax(0,1fr);gap:.9em;padding:1em}
+  .grp .grp-photo{width:92px;height:115px}
+  .grp-tabs{padding:0 1em}
+  .grp label.grp-tab{margin:0;flex:1 1 0;justify-content:center;font-size:.8em;gap:.3em}
+  .grp .grp-list li{grid-template-columns:minmax(0,1fr);gap:.15em}
+}
+</style>
+
+<div class="grp">
+
+<p class="grp-lede">We are looking for highly motivated research assistants (Ph.D., Master, and Undergraduates, Remote Interns) with aligned research interests. If you are interested in working with me, please send me an email (<a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>) with a copy of your CV and a summary of your qualifications.</p>
+
+<h2 class="grp-h2">Mentoring Philosophy</h2>
+<p>I believe that students should enjoy the freedom that comes with academic research, allowing them to pursue great work while maintaining a healthy and fulfilling life. In my group, there are no strict working hours—students have the flexibility to manage their time as they want. Rather than focusing on rigid schedules or attendance tracking, I prioritize meaningful progress. Students are expected to deliver strong results in our weekly group meetings every Friday, after which they can fully enjoy their weekends. My goal is to create an environment that fosters both academic excellence and personal well-being.</p>
+<p>I encourage students to participate in internships to gain exposure to career opportunities in national labs and industry. I actively work to build and extend my professional network to help connect students with valuable opportunities that align with their career goals.</p>
+<p>International conferences provide excellent opportunities for students to build their professional network, gain exposure to cutting-edge research, and explore new places. I am committed to supporting my students in attending these events. For instance, in the first year of my career (2025), our team will participate in the IEEE ICRA conference in Atlanta and the ASABE conference in Toronto, Canada. I will work hard alongside my students to secure funding and provide as much support as possible to facilitate their participation in these valuable experiences.</p>
+<p>If you’d like to learn more about what life in my group is like, feel free to connect with my current or former students—they'll be happy to share their experiences! 😊</p>
+
+{%- if g.team_awards.size > 0 %}
+<h2 class="grp-h2">Team Highlights</h2>
+<ul class="grp-team">
+{%- for a in g.team_awards -%}
+{%- assign d = a.date | split: "-" -%}
+<li><i class="fas fa-trophy" aria-hidden="true"></i><div><strong>{{ a.title }}</strong><br>{{ a.event }} · {% if d.size > 1 %}{% assign mi = d[1] | plus: 0 | minus: 1 %}{{ months[mi] }} {% endif %}{{ d[0] }}{% if a.members %}<br><span class="grp-meta">{{ a.members }}</span>{% endif %}</div></li>
+{%- endfor -%}
+</ul>
+{%- endif %}
+
+<h2 class="grp-h2">Current Members</h2>
+<nav class="grp-jump" aria-label="Jump to a student">
+{%- for s in g.students -%}{%- unless s.group == "alumni" -%}
+<a href="#{{ s.id }}"><img src="{{ s.photo }}" alt="" loading="lazy" style="object-position:{{ s.photo_pos | default: '50% 30%' }}">{{ s.name | split: " " | first }}</a>
+{%- endunless -%}{%- endfor -%}
+</nav>
+
+{%- assign sections = "phd:Ph.D. Students;undergrad:Undergraduate Students" | split: ";" -%}
+{%- for sec in sections -%}
+{%- assign kv = sec | split: ":" %}
+<h3 class="grp-sub">{{ kv[1] }}</h3>
+{%- for s in g.students -%}{%- if s.group == kv[0] -%}
+{%- assign np = s.publications | size -%}
+{%- assign nc = s.conferences | size -%}
+{%- assign na = s.awards | size -%}
+{%- if np > 0 -%}{%- assign first = "pb" -%}{%- elsif nc > 0 -%}{%- assign first = "cf" -%}{%- else -%}{%- assign first = "aw" -%}{%- endif -%}
+{%- capture bold -%}<strong>{{ s.name }}</strong>{%- endcapture %}
+<article class="grp-card" id="{{ s.id }}">
+<div class="grp-head">
+<img class="grp-photo" src="{{ s.photo }}" alt="{{ s.name }}" loading="lazy" style="object-position:{{ s.photo_pos | default: '50% 30%' }}">
+<div>
+<h4 class="grp-name">{{ s.name }}</h4>
+<p class="grp-role">{{ s.role }}{% if s.since %} · since {{ s.since }}{% endif %}</p>
+{%- if s.background %}<p class="grp-bg">{{ s.background }}{% if s.note %}<br>{{ s.note }}{% endif %}</p>{% endif %}
+{%- if s.focus %}<p class="grp-focus"><span>Research:</span> {{ s.focus }}</p>{% endif %}
+<p class="grp-links">
+{%- if s.email %}<a href="mailto:{{ s.email }}"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i> {{ s.email }}</a>{% endif -%}
+{%- if s.scholar %}<a href="{{ s.scholar }}"><i class="fas fa-fw fa-graduation-cap" aria-hidden="true"></i> Scholar</a>{% endif -%}
+{%- if s.github %}<a href="https://github.com/{{ s.github }}"><i class="fab fa-fw fa-github" aria-hidden="true"></i> GitHub</a>{% endif -%}
+{%- if s.linkedin %}<a href="{{ s.linkedin }}"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i> LinkedIn</a>{% endif -%}
+{%- if s.website %}<a href="{{ s.website }}"><i class="fas fa-fw fa-link" aria-hidden="true"></i> Website</a>{% endif -%}
+</p>
+</div>
+</div>
+{%- if np > 0 or nc > 0 or na > 0 %}
+<div class="grp-tabs">
+{%- if np > 0 %}<input type="radio" class="grp-r grp-r-pb" name="{{ s.id }}-tab" id="{{ s.id }}-pb"{% if first == "pb" %} checked{% endif %}><label class="grp-tab" for="{{ s.id }}-pb">Publications <b>{{ np }}</b></label>{% endif -%}
+{%- if nc > 0 %}<input type="radio" class="grp-r grp-r-cf" name="{{ s.id }}-tab" id="{{ s.id }}-cf"{% if first == "cf" %} checked{% endif %}><label class="grp-tab" for="{{ s.id }}-cf">Conferences <b>{{ nc }}</b></label>{% endif -%}
+{%- if na > 0 %}<input type="radio" class="grp-r grp-r-aw" name="{{ s.id }}-tab" id="{{ s.id }}-aw"{% if first == "aw" %} checked{% endif %}><label class="grp-tab" for="{{ s.id }}-aw">Awards <b>{{ na }}</b></label>{% endif -%}
+
+{%- if np > 0 %}
+<div class="grp-panel grp-panel-pb"><ul class="grp-list">
+{%- for p in s.publications -%}
+<li><span class="grp-when">{{ p.year }}</span><div>
+{%- case p.type -%}
+{%- when "journal" -%}<span class="grp-tag grp-tag-journal">Journal</span>
+{%- when "conference" -%}<span class="grp-tag grp-tag-conference">Conference</span>
+{%- when "review" -%}<span class="grp-tag grp-tag-review">Under review</span>
+{%- when "presentation" -%}<span class="grp-tag grp-tag-presentation">Presentation</span>
+{%- when "poster" -%}<span class="grp-tag grp-tag-poster">Poster</span>
+{%- endcase -%}
+<span class="grp-title">{% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</span><br><span class="grp-auth">{{ p.authors | replace: s.name, bold }}</span><br><em class="grp-venue">{{ p.venue }}</em></div></li>
+{%- endfor -%}
+</ul></div>
+{%- endif %}
+
+{%- if nc > 0 %}
+<div class="grp-panel grp-panel-cf"><ul class="grp-list">
+{%- for c in s.conferences -%}
+{%- assign d = c.date | split: "-" -%}
+<li><span class="grp-when">{% if d.size > 1 %}{% assign mi = d[1] | plus: 0 | minus: 1 %}{{ months[mi] }} {% endif %}{{ d[0] }}</span><div><span class="grp-title">{{ c.name }}</span>{% if c.date > now %} <span class="grp-tag grp-tag-up">Upcoming</span>{% endif %}<br><span class="grp-sub2">{{ c.location }}</span></div></li>
+{%- endfor -%}
+</ul></div>
+{%- endif %}
+
+{%- if na > 0 %}
+<div class="grp-panel grp-panel-aw"><ul class="grp-list">
+{%- for a in s.awards -%}
+{%- assign d = a.date | split: "-" -%}
+<li><span class="grp-when">{% if d.size > 1 %}{% assign mi = d[1] | plus: 0 | minus: 1 %}{{ months[mi] }} {% endif %}{{ d[0] }}</span><div><span class="grp-title">{{ a.title }}</span>{% if a.team %} <span class="grp-tag grp-tag-team">Team</span>{% endif %}<br><span class="grp-sub2">{{ a.event }}</span></div></li>
+{%- endfor -%}
+</ul></div>
+{%- endif %}
+</div>
+{%- endif %}
+</article>
+{%- endif -%}{%- endfor -%}
+{%- endfor %}
+
+<h2 class="grp-h2">Alumni</h2>
+<div class="grp-alumni">
+{%- for s in g.students -%}{%- if s.group == "alumni" %}
+<div class="grp-alum" id="{{ s.id }}">
+<img src="{{ s.photo }}" alt="{{ s.name }}" loading="lazy" style="object-position:{{ s.photo_pos | default: '50% 30%' }}">
+<div>
+<h4>{{ s.name }}</h4>
+<p>{{ s.role }}{% if s.since %} · from {{ s.since }}{% endif %}</p>
+{%- if s.background %}<p>{{ s.background }}</p>{% endif %}
+{%- if s.next %}<p class="grp-now">Next: {{ s.next }}</p>{% endif %}
+</div>
+{%- if s.publications.size > 0 -%}
+<ul class="grp-list">
+{%- for p in s.publications -%}
+<li><span class="grp-when">{{ p.year }}</span><div><span class="grp-title">{{ p.title }}</span><br><em class="grp-venue">{{ p.venue }}</em></div></li>
+{%- endfor -%}
+</ul>
+{%- endif %}
+</div>
+{%- endif -%}{%- endfor %}
+</div>
+
+</div>
