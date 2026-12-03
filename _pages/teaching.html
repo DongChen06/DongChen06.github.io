@@ -1,12 +1,105 @@
 ---
-layout: archive
 title: "Teaching"
 permalink: /teaching/
 author_profile: true
 ---
+{%- comment -%}
+  Teaching page. All content lives in _data/teaching.yml; this file only
+  lays it out.
+{%- endcomment -%}
+{%- assign t = site.data.teaching -%}
+{%- assign now = site.time | date: "%Y-%m" -%}
+{%- assign n_students = 0 -%}{%- assign n_terms = 0 -%}
+{%- for c in t.courses -%}{%- for s in c.terms -%}{%- if s.students -%}
+{%- assign n_students = n_students | plus: s.students -%}{%- assign n_terms = n_terms | plus: 1 -%}
+{%- endif -%}{%- endfor -%}{%- endfor -%}
+<style>
+.tc{--m:#5d1725;--m2:#8a2b3c;--tint:#f8f1f2;--line:#e8dfe0;--mut:#6b7176}
+.tc p{margin:0 0 .9em}
+.tc a{color:var(--m2)}
+.tc h2.tc-h2{color:var(--m);margin-top:1.6em;display:flex;align-items:center;gap:.5em}
+.tc h2.tc-h2 i{font-size:.8em}
+/* summary */
+.tc .tc-stats{list-style:none;margin:.4em 0 .4em;padding:1em 1.1em;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7em;background:var(--tint);border-radius:12px}
+.tc .tc-stats li{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.7em .9em}
+.tc-stats b{display:block;font-size:1.55em;line-height:1.1;color:var(--m);font-variant-numeric:tabular-nums}
+.tc-stats span{display:block;font-size:.72em;color:var(--mut);margin-top:.2em}
+/* course card */
+.tc-card{border:1px solid var(--line);border-radius:12px;margin:0 0 1.3em;overflow:hidden;background:#fff}
+.tc-head{padding:1.1em 1.2em .9em;background:linear-gradient(180deg,var(--tint),#fff)}
+.tc .tc-code{display:inline-block;background:var(--m);color:#fff;font-weight:700;font-size:.8em;padding:.2em .65em;border-radius:6px;margin:0 0 .5em;font-variant-numeric:tabular-nums}
+.tc .tc-title{margin:0 0 .3em;font-size:1.2em;color:var(--m);line-height:1.25}
+.tc .tc-meta{margin:0;font-size:.82em;color:var(--mut);display:flex;flex-wrap:wrap;gap:.2em 1.1em}
+.tc-meta i{color:var(--m);margin-right:.3em}
+.tc-body{padding:.9em 1.2em 1.1em;border-top:1px solid var(--line)}
+.tc .tc-desc{font-size:.88em;line-height:1.55;color:#333;margin:0 0 .5em}
+.tc .tc-pre{font-size:.8em;color:var(--mut);margin:0 0 .9em}
+.tc-pre b{color:#444}
+.tc .tc-terms{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5em}
+.tc .tc-terms li{margin:0;display:inline-flex;align-items:center;gap:.5em;border:1px solid var(--line);border-radius:8px;padding:.35em .75em;font-size:.8em;background:#fff}
+.tc-terms b{color:#222}
+.tc-terms span{color:var(--mut)}
+.tc .tc-terms .tc-tag{color:#fff}
+.tc .tc-terms li.tc-up{border-color:var(--m);background:var(--tint)}
+.tc-tag{display:inline-block;font-size:.85em;font-weight:700;line-height:1.5;padding:0 .5em;border-radius:4px;background:var(--m);color:#fff;white-space:nowrap}
+.tc .tc-links{margin:.9em 0 0;font-size:.82em}
+.tc-links a{text-decoration:none;font-weight:600}
+/* previous */
+.tc .tc-list{list-style:none;margin:0;padding:0}
+.tc .tc-list li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:1em;padding:.7em 0;margin:0;border-bottom:1px dashed var(--line);font-size:.88em;line-height:1.5}
+.tc .tc-list li:last-child{border-bottom:0}
+.tc-when{color:var(--mut);font-weight:600;white-space:nowrap}
+.tc-role{display:inline-block;font-size:.75em;font-weight:700;line-height:1.5;padding:0 .5em;border-radius:4px;margin-right:.45em;vertical-align:.1em;white-space:nowrap;background:var(--tint);color:var(--m)}
+.tc-lt{font-weight:600;color:#222}
+.tc-org{color:#444}
+.tc-n{color:var(--mut);white-space:nowrap}
+@media (max-width:640px){
+  .tc .tc-stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);padding:.8em;gap:.5em}
+  .tc .tc-stats li{padding:.6em}
+  .tc .tc-list li{grid-template-columns:minmax(0,1fr);gap:.1em}
+}
+</style>
 
-{% include base_path %}
+<div class="tc">
 
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+<ul class="tc-stats">
+<li><b>{{ t.courses | size }}</b><span>courses at MSU</span></li>
+<li><b>{{ n_terms }}</b><span>semesters taught</span></li>
+<li><b>{{ n_students }}</b><span>students taught</span></li>
+</ul>
+
+<h2 class="tc-h2"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>Courses at Mississippi State University</h2>
+{%- for c in t.courses %}
+<article class="tc-card">
+<div class="tc-head">
+<span class="tc-code">{{ c.code }}</span>
+<h3 class="tc-title">{{ c.title }}</h3>
+<p class="tc-meta">
+{%- if c.level %}<span><i class="fas fa-user-graduate" aria-hidden="true"></i>{{ c.level }}</span>{% endif -%}
+{%- if c.credits %}<span><i class="fas fa-clock" aria-hidden="true"></i>{{ c.credits }} credit hours</span>{% endif -%}
+{%- if c.format %}<span><i class="fas fa-flask" aria-hidden="true"></i>{{ c.format }}</span>{% endif -%}
+</p>
+</div>
+<div class="tc-body">
+{%- if c.description %}<p class="tc-desc">{{ c.description | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>{% endif -%}
+{%- if c.prereq %}<p class="tc-pre"><b>Prerequisite:</b> {{ c.prereq }}</p>{% endif %}
+<ul class="tc-terms" aria-label="Semesters">
+{%- for s in c.terms -%}
+<li{% if s.start > now %} class="tc-up"{% endif %}><b>{{ s.name }}</b>{% if s.start > now %}<span class="tc-tag">Upcoming</span>{% elsif s.students %}<span>{{ s.students }} students</span>{% endif %}</li>
+{%- endfor -%}
+</ul>
+{%- if c.syllabus %}<p class="tc-links"><a href="{{ site.baseurl }}{{ c.syllabus }}"><i class="fas fa-file-pdf" aria-hidden="true"></i> Syllabus</a></p>{% endif %}
+</div>
+</article>
+{%- endfor %}
+
+{%- if t.previous.size > 0 %}
+<h2 class="tc-h2"><i class="fas fa-history" aria-hidden="true"></i>Previous Teaching</h2>
+<ul class="tc-list">
+{%- for p in t.previous -%}
+<li><span class="tc-when">{{ p.when }}</span><div><span class="tc-role">{{ p.role }}</span><span class="tc-lt">{{ p.title }}</span><br><span class="tc-org">{{ p.org }}</span>{% if p.students %} · <span class="tc-n">{{ p.students }} {{ p.unit | default: "students" }}</span>{% endif %}</div></li>
+{%- endfor -%}
+</ul>
+{%- endif %}
+
+</div>
