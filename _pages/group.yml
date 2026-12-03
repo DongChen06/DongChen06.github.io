@@ -1,0 +1,399 @@
+# =====================================================================
+#  Group page data  ->  rendered by _pages/markdown.html  (URL: /markdown/)
+#
+#  How to update:
+#   * Add an award / paper / trip: copy one item and edit it.
+#     Lists show in the order written here, so put the newest item first.
+#   * Dates are "YYYY-MM" (shown as "Jul 2026"), or just "YYYY".
+#     Conferences dated after today get an "Upcoming" tag automatically
+#     (the tag refreshes each time the site is rebuilt).
+#   * Publication "type": journal | conference | review | presentation | poster
+#   * The student's own name is bolded automatically in author lists, so
+#     write it exactly as in "name".
+#   * Leave out any section a student has nothing for (e.g. no "awards:").
+#   * Move a graduate to alumni: change "group" to alumni and add "next".
+#   * photo_pos sets which part of the photo stays in the portrait frame
+#     ("50% 20%" = keep the top of the photo).
+#   * Optional links per student (shown next to the email when filled in):
+#       scholar: "https://scholar.google.com/citations?user=..."
+#       github: "username"
+#       linkedin: "https://www.linkedin.com/in/..."
+#       website: "https://..."
+# =====================================================================
+
+team_awards:
+  - date: "2026-07"
+    title: "1st Place & Best Report, Advanced Division"
+    event: "ASABE Robotics Student Design Competition, Indianapolis, IN"
+    members: "Moeen Ul Islam, Bishal Adhikari, Kori Edwards, and Lorien Harvey"
+  - date: "2025"
+    title: "Finalist Team (top 21 of 34 teams)"
+    event: "Farm Robotics Challenge 2025"
+
+students:
+
+  # ----------------------------- Ph.D. -----------------------------
+  - id: cheng-ouyang
+    name: "Cheng Ouyang"
+    group: phd
+    photo: "https://raw.githubusercontent.com/DongChen06/DongChen06.github.io/master/_pages/Ouyang_photo.jpg"
+    photo_pos: "50% 30%"
+    role: "Ph.D. student"
+    since: "Jan 2025"
+    background: "M.S., University of Florida"
+    email: "co603@msstate.edu"
+    focus: "Soft robotic arms: data-driven predictive control and deep reinforcement learning"
+    publications:
+      - year: 2026
+        type: conference
+        authors: "Cheng Ouyang, Moeen Ul Islam, Kaixiang Zhang, Zhaojian Li, Xiaobo Tan, and Dong Chen*"
+        title: "Deep Reinforcement Learning-Enhanced Event-Triggered Data-Driven Predictive Control for a 3D Cable-Driven Soft Robotic Arm"
+        venue: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+      - year: 2026
+        type: conference
+        authors: "Moeen Ul Islam, Cheng Ouyang, Xinda Qi, Azlan Zahid, Xiaobo Tan, and Dong Chen*"
+        title: "A Novel Modular Cable-Driven Soft Robotic Arm with Multi-Segment Reconfigurability"
+        venue: "IEEE/ASME International Conference on Advanced Intelligent Mechatronics (AIM)"
+      - year: 2026
+        type: conference
+        authors: "Cheng Ouyang, Moeen Ul Islam, Dong Chen*, Kaixiang Zhang, Zhaojian Li, and Xiaobo Tan"
+        title: "Direct Data-Driven Predictive Control for a Three-dimensional Cable-Driven Soft Robotic Arm"
+        venue: "IEEE American Control Conference (ACC)"
+      - year: 2026
+        type: poster
+        authors: "Bishal Adhikari, Moeen Ul Islam, Cheng Ouyang, Kodai Watanabe, Emma Lovell, Nuwan Wijewardane, Hussein Gharakhani, J. Alex Thomasson, and Dong Chen"
+        title: "Addressing Operator Uncertainty in Autonomous Farming: An Exploratory Study of XR-Based Supervision and Handoff Workflows"
+        venue: "MSU Graduate Student Research Symposium"
+      - year: 2025
+        type: poster
+        authors: "Moeen Ul Islam, Cheng Ouyang, Jiajia Li, Xinda Qi, Qianwen Zhang, and Dong Chen*"
+        title: "An AI-enhanced Soft Robotic System for Selective Strawberry Harvesting"
+        venue: "Purdue Symposium of Digital Agriculture"
+    conferences:
+      - date: "2026-09"
+        name: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+        location: "Pittsburgh, PA"
+      - date: "2025-05"
+        name: "IEEE International Conference on Robotics and Automation (ICRA)"
+        location: "Atlanta, GA"
+      - date: "2025-04"
+        name: "4th Annual AI in Agriculture Conference"
+        location: "Starkville, MS"
+
+  - id: moeen-ul-islam
+    name: "Moeen Ul Islam"
+    group: phd
+    photo: "https://raw.githubusercontent.com/DongChen06/DongChen06.github.io/master/_pages/moeen_photo.png"
+    photo_pos: "50% 25%"
+    role: "Ph.D. student"
+    since: "Jan 2025"
+    background: "B.S., American International University-Bangladesh"
+    note: "Co-advised with Dr. J. Alex Thomasson"
+    email: "mu136@msstate.edu"
+    focus: "Soft robotic harvesting, modular agricultural robot platforms, and UAV multispectral sensing"
+    awards:
+      - date: "2026-11"
+        title: "3rd Place, Geospatial 3-Minute Presentation Competition"
+        event: "ASPRS, Mississippi State University"
+      - date: "2026-07"
+        title: "1st Place & Best Report, Advanced Division"
+        event: "ASABE Robotics Student Design Competition"
+        team: true
+      - date: "2025-10"
+        title: "1st Place, Poster Presentation Competition"
+        event: "Graduate Student Research Symposium, Mississippi State University"
+      - date: "2025-10"
+        title: "2nd Place, Poster Presentation Competition"
+        event: "Digital Agriculture Symposium, Purdue University"
+      - date: "2025-10"
+        title: "Travel Award"
+        event: "Digital Agriculture Symposium, Purdue University"
+      - date: "2025-04"
+        title: "3rd Place, Poster Presentation Competition"
+        event: "4th Annual AI in Agriculture Conference"
+    publications:
+      - year: 2027
+        type: presentation
+        authors: "Moeen Ul Islam, J. Alex Thomasson, Yang Lv, Xiongzhe Han, and Dong Chen"
+        title: "DeCal: Improving UAV Multispectral Orthomosaic Accuracy in Agricultural Fields through Decoupled Camera Calibration and Georeferencing"
+        venue: "SPIE Autonomous Air and Ground Sensing Systems for Agricultural Optimization and Phenotyping XI"
+      - year: 2026
+        type: review
+        authors: "Moeen Ul Islam, Bishal Adhikari, J. Alex Thomasson, and Dong Chen*"
+        title: "Agibot: An Open-Source Modular Swerve-Drive Robot Platform for Agricultural Robotics Research and Education"
+        venue: "Submitted to IEEE Transactions on AgriFood Electronics"
+      - year: 2026
+        type: conference
+        authors: "Moeen Ul Islam, Cheng Ouyang, Xinda Qi, Azlan Zahid, Xiaobo Tan, and Dong Chen*"
+        title: "A Novel Modular Cable-Driven Soft Robotic Arm with Multi-Segment Reconfigurability"
+        venue: "IEEE/ASME International Conference on Advanced Intelligent Mechatronics (AIM)"
+      - year: 2026
+        type: conference
+        authors: "Cheng Ouyang, Moeen Ul Islam, Kaixiang Zhang, Zhaojian Li, Xiaobo Tan, and Dong Chen*"
+        title: "Deep Reinforcement Learning-Enhanced Event-Triggered Data-Driven Predictive Control for a 3D Cable-Driven Soft Robotic Arm"
+        venue: "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)"
+      - year: 2026
+        type: conference
+        authors: "Cheng Ouyang, Moeen Ul Islam, Dong Chen*, Kaixiang Zhang, Zhaojian Li, and Xiaobo Tan"
+        title: "Direct Data-Driven Predictive Control for a Three-dimensional Cable-Driven Soft Robotic Arm"
+        venue: "IEEE American Control Conference (ACC)"
+      - year: 2026
+        type: presentation
+        authors: "Moeen Ul Islam, Dong Chen*, J. Alex Thomasson, and Xiongzhe Han"
+        title: "Autonomous Navigation and Dynamic Obstacle Avoidance for an Agricultural Mobile Ground Control Point"
+        venue: "SPIE Autonomous Air and Ground Sensing Systems for Agricultural Optimization and Phenotyping XI"
+      - year: 2026
+        type: presentation
+        authors: "Moeen Ul Islam, Alex Thomasson, and Dong Chen"
+        title: "Spatially Weighted Radiometric Calibration Using Automated Ground Control Points for UAV Agricultural Imagery"
+        venue: "MSU Undergraduate Research Symposium"
+      - year: 2026
+        type: poster
+        authors: "Bishal Adhikari, Moeen Ul Islam, Eric S. Michel, Jacob Dykes, Te-Ming Paul Tseng, Mary Love Tagert, and Dong Chen"
+        title: "Development of an Intelligent Field Camera System for Autonomous Deer Monitoring"
+        venue: "CANVAS Conference"
+      - year: 2026
+        type: poster
+        authors: "Moeen Ul Islam, Bishal Adhikari, Alex Thomasson, and Dong Chen"
+        title: "Argus Omnimotus: An Open-Source Modular Swerve-Drive Robot Platform for Agricultural Robotics Research and Education"
+        venue: "MSU Graduate Student Research Symposium"
+      - year: 2026
+        type: poster
+        authors: "Bishal Adhikari, Moeen Ul Islam, Cheng Ouyang, Kodai Watanabe, Emma Lovell, Nuwan Wijewardane, Hussein Gharakhani, J. Alex Thomasson, and Dong Chen"
+        title: "Addressing Operator Uncertainty in Autonomous Farming: An Exploratory Study of XR-Based Supervision and Handoff Workflows"
+        venue: "MSU Graduate Student Research Symposium"
+      - year: 2025
+        type: poster
+        authors: "Moeen Ul Islam, Cheng Ouyang, Jiajia Li, Xinda Qi, Qianwen Zhang, and Dong Chen*"
+        title: "An AI-enhanced Soft Robotic System for Selective Strawberry Harvesting"
+        venue: "Purdue Symposium of Digital Agriculture"
+    conferences:
+      - date: "2026-11"
+        name: "CANVAS 2026"
+        location: "Portland, OR"
+      - date: "2026-07"
+        name: "ASABE Annual International Meeting"
+        location: "Indianapolis, IN"
+      - date: "2026-05"
+        name: "Southeastern Specialty Crop Technology Conference and Show"
+        location: "Tifton, GA"
+      - date: "2026-04"
+        name: "SPIE Defense + Security"
+        location: "National Harbor, MD"
+      - date: "2025-10"
+        name: "Purdue Symposium of Digital Agriculture"
+        location: "West Lafayette, IN"
+      - date: "2025-05"
+        name: "IEEE International Conference on Robotics and Automation (ICRA)"
+        location: "Atlanta, GA"
+      - date: "2025-04"
+        name: "4th Annual AI in Agriculture Conference"
+        location: "Starkville, MS"
+
+  - id: linyuan-wang
+    name: "Linyuan Wang"
+    group: phd
+    photo: "https://raw.githubusercontent.com/DongChen06/DongChen06.github.io/master/_pages/linyuan.jpg"
+    photo_pos: "50% 30%"
+    role: "Ph.D. student"
+    since: "May 2025"
+    background: "M.S., University of Florida"
+    email: "lw1789@msstate.edu"
+    focus: "UAV-based weed detection on edge devices for site-specific weed management"
+    publications:
+      - year: 2026
+        type: journal
+        authors: "Linyuan Wang, Haibo Yao, Te-Ming Tseng, Kelvin Betitame, Xin Sun, Yanbo Huang, and Dong Chen*"
+        title: "Resource-Constrained UAV-Based Weed Detection for Site-Specific Management on Edge Devices"
+        venue: "Journal of the ASABE"
+      - year: 2026
+        type: presentation
+        authors: "Linyuan Wang, Yanbo Huang, Haibo Yao, Te-Ming Paul Tseng, Xin Sun, and Dong Chen*"
+        title: "Diffusion-Based Super-Resolution for Robust Multi-Class Weed Detection in Degraded Field Imagery"
+        venue: "ASABE Annual International Meeting"
+      - year: 2026
+        type: presentation
+        authors: "Linyuan Wang and Dong Chen"
+        title: "Raw-to-Orthomosaic Alignment and Mapping Pipeline (RAMP)"
+        venue: "MSU Undergraduate Research Symposium"
+      - year: 2026
+        type: poster
+        authors: "Linyuan Wang, Haibo Yao, Yanbo Huang, Te-Ming Tseng, Xin Sun, and Dong Chen"
+        title: "A Diffusion Model-Based Restoration Framework for Robust Visual Perception in Precision Weed Management"
+        venue: "CANVAS Conference"
+    conferences:
+      - date: "2026-11"
+        name: "CANVAS 2026"
+        location: "Portland, OR"
+      - date: "2026-05"
+        name: "Southeastern Specialty Crop Technology Conference and Show"
+        location: "Tifton, GA"
+      - date: "2026-02"
+        name: "Weed Science Society of America (WSSA) Annual Meeting"
+        location: "Raleigh, NC"
+
+  - id: bishal-adhikari
+    name: "Bishal Adhikari"
+    group: phd
+    photo: "https://raw.githubusercontent.com/DongChen06/DongChen06.github.io/master/_pages/Bishal_Image.jpg"
+    photo_pos: "50% 25%"
+    role: "Ph.D. student"
+    since: "July 2025"
+    background: "B.S., Tribhuvan University"
+    email: "ba974@msstate.edu"
+    focus: "Vision-language-action policies for delicate fruit handling, wildlife detection, and egg-quality imaging"
+    awards:
+      - date: "2026-07"
+        title: "1st Place & Best Report, Advanced Division"
+        event: "ASABE Robotics Student Design Competition"
+        team: true
+    publications:
+      - year: 2026
+        type: journal
+        authors: "Bishal Adhikari, Jiajia Li, Eric S. Michel, Jacob Dykes, Te-Ming Paul Tseng, Mary Love Tagert, and Dong Chen*"
+        title: "A Comprehensive Evaluation of YOLO-based Deer Detection Performance on Edge Devices"
+        venue: "Electronics"
+        url: "https://doi.org/10.3390/electronics15051026"
+      - year: 2026
+        type: review
+        authors: "Bishal Adhikari, Emma Lovell, Leticia Orellana, Kenneth Macklin, Duarte Neves, Jessica Drewry*, and Dong Chen*"
+        title: "Learning a Continuous Translucency Scale for Candled Eggs through Cross-Modal Self-Supervised Representation Learning"
+        venue: "Submitted to Computers and Electronics in Agriculture"
+      - year: 2026
+        type: review
+        authors: "Gaurab Wagle, Bishal Adhikari, Jiajia Li, Xiaolei Huang, and Dong Chen*"
+        title: "PlantVLM-Edge: Quantized Vision-Language Models for On-Device Crop Health Diagnosis"
+        venue: "Submitted to Computers and Electronics in Agriculture"
+      - year: 2026
+        type: review
+        authors: "Moeen Ul Islam, Bishal Adhikari, J. Alex Thomasson, and Dong Chen*"
+        title: "Agibot: An Open-Source Modular Swerve-Drive Robot Platform for Agricultural Robotics Research and Education"
+        venue: "Submitted to IEEE Transactions on AgriFood Electronics"
+      - year: 2026
+        type: presentation
+        authors: "Bishal Adhikari and Dong Chen*"
+        title: "Force-Aware Vision-Language-Action (VLA) Policies for Robotic Handling of Delicate Fruit"
+        venue: "ASABE Annual International Meeting"
+      - year: 2026
+        type: poster
+        authors: "Emma Lovell, Bishal Adhikari, Jessica Drewry, Leticia Orellana, Kenneth Macklin, Duarte Neves, and Dong Chen*"
+        title: "Classifying Eggshell Translucency Using Machine Learning Techniques"
+        venue: "MSU Undergraduate Research Symposium"
+      - year: 2026
+        type: poster
+        authors: "Chamika Silva, Bishal Adhikari, Nuwan K. Wijewardane, Dong Chen, Raju Bheemanahalli, and Xin Zhang"
+        title: "Design and Prototype a Modular Seeding End-Effector for Autonomous Precise Seeding"
+        venue: "MSU Undergraduate Research Symposium"
+      - year: 2026
+        type: poster
+        authors: "Bishal Adhikari, Moeen Ul Islam, Eric S. Michel, Jacob Dykes, Te-Ming Paul Tseng, Mary Love Tagert, and Dong Chen"
+        title: "Development of an Intelligent Field Camera System for Autonomous Deer Monitoring"
+        venue: "CANVAS Conference"
+      - year: 2026
+        type: poster
+        authors: "Moeen Ul Islam, Bishal Adhikari, Alex Thomasson, and Dong Chen"
+        title: "Argus Omnimotus: An Open-Source Modular Swerve-Drive Robot Platform for Agricultural Robotics Research and Education"
+        venue: "MSU Graduate Student Research Symposium"
+      - year: 2026
+        type: poster
+        authors: "Bishal Adhikari, Moeen Ul Islam, Cheng Ouyang, Kodai Watanabe, Emma Lovell, Nuwan Wijewardane, Hussein Gharakhani, J. Alex Thomasson, and Dong Chen"
+        title: "Addressing Operator Uncertainty in Autonomous Farming: An Exploratory Study of XR-Based Supervision and Handoff Workflows"
+        venue: "MSU Graduate Student Research Symposium"
+    conferences:
+      - date: "2027-05"
+        name: "4th U.S. Precision Livestock Farming Conference"
+        location: "Atlanta, GA"
+      - date: "2026-11"
+        name: "CANVAS 2026"
+        location: "Portland, OR"
+      - date: "2026-07"
+        name: "ASABE Annual International Meeting"
+        location: "Indianapolis, IN"
+      - date: "2026-06"
+        name: "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+        location: "Denver, CO"
+      - date: "2026-05"
+        name: "Southeastern Specialty Crop Technology Conference and Show"
+        location: "Tifton, GA"
+
+  # -------------------------- Undergraduates --------------------------
+  - id: piyush-chaudhary
+    name: "Piyush Chaudhary"
+    group: undergrad
+    photo: "https://raw.githubusercontent.com/DongChen06/DongChen06.github.io/master/_pages/Piyush_photo.jpg"
+    photo_pos: "50% 30%"
+    role: "Undergraduate researcher"
+    since: "Jan 2025"
+    background: "B.S., Computer Science & Mathematics"
+    email: "pc942@msstate.edu"
+    focus: "Prompt-based vision for robot perception and navigation"
+    awards:
+      - date: "2025-08"
+        title: "Shackouls Research Fellowship"
+        event: "Mississippi State University"
+      - date: "2025-08"
+        title: "BCoE Undergraduate Research Award"
+        event: "Mississippi State University"
+    publications:
+      - year: 2026
+        type: poster
+        authors: "Piyush Chaudhary and Dong Chen*"
+        title: "Prompt-Based Semantic General-Purpose Vision System for Autonomous Robot Perception and Navigation"
+        venue: "MSU Undergraduate Research Symposium"
+
+  - id: emma-lovell
+    name: "Emma Lovell"
+    group: undergrad
+    photo: "https://raw.githubusercontent.com/DongChen06/DongChen06.github.io/master/_pages/IMG_2009.jpg"
+    photo_pos: "50% 35%"
+    role: "Undergraduate researcher"
+    since: "Oct 2025"
+    background: "B.S., Agricultural & Biological Engineering"
+    email: "ekl131@msstate.edu"
+    focus: "Machine learning for eggshell translucency classification"
+    awards:
+      - date: "2025-08"
+        title: "ORED Undergraduate Research Program Award (Aug 2025 – Jul 2026)"
+        event: "Mississippi State University"
+    publications:
+      - year: 2026
+        type: review
+        authors: "Bishal Adhikari, Emma Lovell, Leticia Orellana, Kenneth Macklin, Duarte Neves, Jessica Drewry*, and Dong Chen*"
+        title: "Learning a Continuous Translucency Scale for Candled Eggs through Cross-Modal Self-Supervised Representation Learning"
+        venue: "Submitted to Computers and Electronics in Agriculture"
+      - year: 2026
+        type: poster
+        authors: "Emma Lovell, Bishal Adhikari, Jessica Drewry, Leticia Orellana, Kenneth Macklin, Duarte Neves, and Dong Chen*"
+        title: "Classifying Eggshell Translucency Using Machine Learning Techniques"
+        venue: "MSU Undergraduate Research Symposium"
+
+  # ------------------------------ Alumni ------------------------------
+      - year: 2026
+        type: poster
+        authors: "Bishal Adhikari, Moeen Ul Islam, Cheng Ouyang, Kodai Watanabe, Emma Lovell, Nuwan Wijewardane, Hussein Gharakhani, J. Alex Thomasson, and Dong Chen"
+        title: "Addressing Operator Uncertainty in Autonomous Farming: An Exploratory Study of XR-Based Supervision and Handoff Workflows"
+        venue: "MSU Graduate Student Research Symposium"
+  - id: ranjan-subedi
+    name: "Ranjan Subedi"
+    group: alumni
+    photo: "https://raw.githubusercontent.com/DongChen06/DongChen06.github.io/master/_pages/RJ_photo.jpg"
+    photo_pos: "50% 30%"
+    role: "Undergraduate researcher"
+    since: "Oct 2024"
+    background: "B.S., Electrical & Computer Engineering"
+    next: "Amazon Web Services"
+
+  - id: linjin-he
+    name: "Linjin He"
+    group: alumni
+    photo: "https://raw.githubusercontent.com/DongChen06/DongChen06.github.io/master/_pages/linjin.jpg"
+    photo_pos: "50% 30%"
+    role: "Remote research intern"
+    background: "Graduate student, Georgetown University"
+    next: "Ph.D. student, University of Virginia"
+    publications:
+      - year: 2026
+        type: conference
+        authors: "Linjin He, Xinda Qi, Dong Chen*, Zhaojian Li, and Xiaobo Tan"
+        title: "DiSA-IQL: Offline Reinforcement Learning for Robust Soft Robot Control under Distribution Shifts"
+        venue: "IEEE American Control Conference (ACC)"
