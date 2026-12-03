@@ -59,6 +59,11 @@ students:
         authors: "Cheng Ouyang, Moeen Ul Islam, Dong Chen*, Kaixiang Zhang, Zhaojian Li, and Xiaobo Tan"
         title: "Direct Data-Driven Predictive Control for a Three-dimensional Cable-Driven Soft Robotic Arm"
         venue: "IEEE American Control Conference (ACC)"
+      - year: 2026
+        type: poster
+        authors: "Bishal Adhikari, Moeen Ul Islam, Cheng Ouyang, Kodai Watanabe, Emma Lovell, Nuwan Wijewardane, Hussein Gharakhani, J. Alex Thomasson, and Dong Chen"
+        title: "Addressing Operator Uncertainty in Autonomous Farming: An Exploratory Study of XR-Based Supervision and Handoff Workflows"
+        venue: "MSU Graduate Student Research Symposium"
       - year: 2025
         type: poster
         authors: "Moeen Ul Islam, Cheng Ouyang, Jiajia Li, Xinda Qi, Qianwen Zhang, and Dong Chen*"
@@ -137,6 +142,26 @@ students:
         authors: "Moeen Ul Islam, Dong Chen*, J. Alex Thomasson, and Xiongzhe Han"
         title: "Autonomous Navigation and Dynamic Obstacle Avoidance for an Agricultural Mobile Ground Control Point"
         venue: "SPIE Autonomous Air and Ground Sensing Systems for Agricultural Optimization and Phenotyping XI"
+      - year: 2026
+        type: presentation
+        authors: "Moeen Ul Islam, Alex Thomasson, and Dong Chen"
+        title: "Spatially Weighted Radiometric Calibration Using Automated Ground Control Points for UAV Agricultural Imagery"
+        venue: "MSU Undergraduate Research Symposium"
+      - year: 2026
+        type: poster
+        authors: "Bishal Adhikari, Moeen Ul Islam, Eric S. Michel, Jacob Dykes, Te-Ming Paul Tseng, Mary Love Tagert, and Dong Chen"
+        title: "Development of an Intelligent Field Camera System for Autonomous Deer Monitoring"
+        venue: "CANVAS Conference"
+      - year: 2026
+        type: poster
+        authors: "Moeen Ul Islam, Bishal Adhikari, Alex Thomasson, and Dong Chen"
+        title: "Argus Omnimotus: An Open-Source Modular Swerve-Drive Robot Platform for Agricultural Robotics Research and Education"
+        venue: "MSU Graduate Student Research Symposium"
+      - year: 2026
+        type: poster
+        authors: "Bishal Adhikari, Moeen Ul Islam, Cheng Ouyang, Kodai Watanabe, Emma Lovell, Nuwan Wijewardane, Hussein Gharakhani, J. Alex Thomasson, and Dong Chen"
+        title: "Addressing Operator Uncertainty in Autonomous Farming: An Exploratory Study of XR-Based Supervision and Handoff Workflows"
+        venue: "MSU Graduate Student Research Symposium"
       - year: 2025
         type: poster
         authors: "Moeen Ul Islam, Cheng Ouyang, Jiajia Li, Xinda Qi, Qianwen Zhang, and Dong Chen*"
@@ -186,6 +211,16 @@ students:
         authors: "Linyuan Wang, Yanbo Huang, Haibo Yao, Te-Ming Paul Tseng, Xin Sun, and Dong Chen*"
         title: "Diffusion-Based Super-Resolution for Robust Multi-Class Weed Detection in Degraded Field Imagery"
         venue: "ASABE Annual International Meeting"
+      - year: 2026
+        type: presentation
+        authors: "Linyuan Wang and Dong Chen"
+        title: "Raw-to-Orthomosaic Alignment and Mapping Pipeline (RAMP)"
+        venue: "MSU Undergraduate Research Symposium"
+      - year: 2026
+        type: poster
+        authors: "Linyuan Wang, Haibo Yao, Yanbo Huang, Te-Ming Tseng, Xin Sun, and Dong Chen"
+        title: "A Diffusion Model-Based Restoration Framework for Robust Visual Perception in Precision Weed Management"
+        venue: "CANVAS Conference"
     conferences:
       - date: "2026-11"
         name: "CANVAS 2026"
@@ -249,6 +284,21 @@ students:
         authors: "Chamika Silva, Bishal Adhikari, Nuwan K. Wijewardane, Dong Chen, Raju Bheemanahalli, and Xin Zhang"
         title: "Design and Prototype a Modular Seeding End-Effector for Autonomous Precise Seeding"
         venue: "MSU Undergraduate Research Symposium"
+      - year: 2026
+        type: poster
+        authors: "Bishal Adhikari, Moeen Ul Islam, Eric S. Michel, Jacob Dykes, Te-Ming Paul Tseng, Mary Love Tagert, and Dong Chen"
+        title: "Development of an Intelligent Field Camera System for Autonomous Deer Monitoring"
+        venue: "CANVAS Conference"
+      - year: 2026
+        type: poster
+        authors: "Moeen Ul Islam, Bishal Adhikari, Alex Thomasson, and Dong Chen"
+        title: "Argus Omnimotus: An Open-Source Modular Swerve-Drive Robot Platform for Agricultural Robotics Research and Education"
+        venue: "MSU Graduate Student Research Symposium"
+      - year: 2026
+        type: poster
+        authors: "Bishal Adhikari, Moeen Ul Islam, Cheng Ouyang, Kodai Watanabe, Emma Lovell, Nuwan Wijewardane, Hussein Gharakhani, J. Alex Thomasson, and Dong Chen"
+        title: "Addressing Operator Uncertainty in Autonomous Farming: An Exploratory Study of XR-Based Supervision and Handoff Workflows"
+        venue: "MSU Graduate Student Research Symposium"
     conferences:
       - date: "2027-05"
         name: "4th U.S. Precision Livestock Farming Conference"
@@ -318,6 +368,11 @@ students:
         venue: "MSU Undergraduate Research Symposium"
 
   # ------------------------------ Alumni ------------------------------
+      - year: 2026
+        type: poster
+        authors: "Bishal Adhikari, Moeen Ul Islam, Cheng Ouyang, Kodai Watanabe, Emma Lovell, Nuwan Wijewardane, Hussein Gharakhani, J. Alex Thomasson, and Dong Chen"
+        title: "Addressing Operator Uncertainty in Autonomous Farming: An Exploratory Study of XR-Based Supervision and Handoff Workflows"
+        venue: "MSU Graduate Student Research Symposium"
   - id: ranjan-subedi
     name: "Ranjan Subedi"
     group: alumni
