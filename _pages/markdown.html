@@ -78,6 +78,7 @@ redirect_from:
 .grp .grp-alum img{width:72px;height:72px;border-radius:50%;object-fit:cover;margin:0}
 .grp .grp-alum h4{margin:0 0 .2em;font-size:1em;color:var(--m)}
 .grp .grp-alum p{margin:0 0 .25em;font-size:.82em;line-height:1.4;color:#444}
+.grp-nw{white-space:nowrap}
 .grp .grp-alum .grp-now{color:var(--m);font-weight:600}
 .grp .grp-alum .grp-list{grid-column:1/-1;border-top:1px solid var(--line)}
 .grp .grp-alum .grp-list li{font-size:.8em;grid-template-columns:3.2em minmax(0,1fr)}
@@ -117,9 +118,11 @@ redirect_from:
 {%- endunless -%}{%- endfor -%}
 </nav>
 
-{%- assign sections = "phd:Ph.D. Students;undergrad:Undergraduate Students" | split: ";" -%}
+{%- assign sections = "phd:Ph.D. Students;undergrad:Undergraduate Students;intern:Remote Research Interns" | split: ";" -%}
 {%- for sec in sections -%}
-{%- assign kv = sec | split: ":" %}
+{%- assign kv = sec | split: ":" -%}
+{%- assign n_in = 0 -%}{%- for s in g.students -%}{%- if s.group == kv[0] -%}{%- assign n_in = n_in | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if n_in > 0 %}
 <h3 class="grp-sub">{{ kv[1] }}</h3>
 {%- for s in g.students -%}{%- if s.group == kv[0] -%}
 {%- assign np = s.publications | size -%}
@@ -187,6 +190,7 @@ redirect_from:
 {%- endif %}
 </article>
 {%- endif -%}{%- endfor -%}
+{%- endif -%}
 {%- endfor %}
 
 <h2 class="grp-h2">Alumni</h2>
@@ -196,12 +200,16 @@ redirect_from:
 <img src="{{ s.photo }}" alt="{{ s.name }}" loading="lazy" style="object-position:{{ s.photo_pos | default: '50% 30%' }}">
 <div>
 <h4>{{ s.name }}</h4>
-<p>{{ s.role }}{% if s.since %} · from {{ s.since }}{% endif %}</p>
+<p>{{ s.role }}{% if s.since %} · <span class="grp-nw">{% if s.until %}{{ s.since }} – {{ s.until }}{% else %}from {{ s.since }}{% endif %}</span>{% endif %}</p>
 {%- if s.background %}<p>{{ s.background }}</p>{% endif %}
 {%- if s.next %}<p class="grp-now">Next: {{ s.next }}</p>{% endif %}
 </div>
-{%- if s.publications.size > 0 -%}
+{%- if s.awards.size > 0 or s.publications.size > 0 -%}
 <ul class="grp-list">
+{%- for a in s.awards -%}
+{%- assign d = a.date | split: "-" -%}
+<li><span class="grp-when">{{ d[0] }}</span><div><span class="grp-title"><i class="fas fa-trophy" aria-hidden="true" style="color:var(--m);margin-right:.35em"></i>{{ a.title }}</span><br><em class="grp-venue">{{ a.event }}</em></div></li>
+{%- endfor -%}
 {%- for p in s.publications -%}
 <li><span class="grp-when">{{ p.year }}</span><div><span class="grp-title">{{ p.title }}</span><br><em class="grp-venue">{{ p.venue }}</em></div></li>
 {%- endfor -%}
