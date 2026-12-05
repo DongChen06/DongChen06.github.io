@@ -11,7 +11,9 @@
 #   * The student's own name is bolded automatically in author lists, so
 #     write it exactly as in "name".
 #   * Leave out any section a student has nothing for (e.g. no "awards:").
-#   * Move a graduate to alumni: change "group" to alumni and add "next".
+#   * "group" is one of: phd | undergrad | intern | alumni
+#   * Move someone to alumni: change "group" to alumni, add "until"
+#     (e.g. "Sep 2026") and, if known, "next" (their next position).
 #   * photo_pos sets which part of the photo stays in the portrait frame
 #     ("50% 20%" = keep the top of the photo).
 #   * Optional links per student (shown next to the email when filled in):
@@ -264,6 +266,7 @@ students:
         authors: "Gaurab Wagle, Bishal Adhikari, Jiajia Li, Xiaolei Huang, and Dong Chen*"
         title: "PlantVLM-Edge: Quantized Vision-Language Models for On-Device Crop Health Diagnosis"
         venue: "Submitted to Computers and Electronics in Agriculture"
+        url: "https://arxiv.org/abs/2611.03557"
       - year: 2026
         type: review
         authors: "Moeen Ul Islam, Bishal Adhikari, J. Alex Thomasson, and Dong Chen*"
@@ -317,30 +320,6 @@ students:
         location: "Tifton, GA"
 
   # -------------------------- Undergraduates --------------------------
-  - id: piyush-chaudhary
-    name: "Piyush Chaudhary"
-    group: undergrad
-    photo: "https://raw.githubusercontent.com/DongChen06/DongChen06.github.io/master/_pages/Piyush_photo.jpg"
-    photo_pos: "50% 30%"
-    role: "Undergraduate researcher"
-    since: "Jan 2025"
-    background: "B.S., Computer Science & Mathematics"
-    email: "pc942@msstate.edu"
-    focus: "Prompt-based vision for robot perception and navigation"
-    awards:
-      - date: "2025-08"
-        title: "Shackouls Research Fellowship"
-        event: "Mississippi State University"
-      - date: "2025-08"
-        title: "BCoE Undergraduate Research Award"
-        event: "Mississippi State University"
-    publications:
-      - year: 2026
-        type: poster
-        authors: "Piyush Chaudhary and Dong Chen*"
-        title: "Prompt-Based Semantic General-Purpose Vision System for Autonomous Robot Perception and Navigation"
-        venue: "MSU Undergraduate Research Symposium"
-
   - id: emma-lovell
     name: "Emma Lovell"
     group: undergrad
@@ -366,13 +345,57 @@ students:
         authors: "Emma Lovell, Bishal Adhikari, Jessica Drewry, Leticia Orellana, Kenneth Macklin, Duarte Neves, and Dong Chen*"
         title: "Classifying Eggshell Translucency Using Machine Learning Techniques"
         venue: "MSU Undergraduate Research Symposium"
-
-  # ------------------------------ Alumni ------------------------------
       - year: 2026
         type: poster
         authors: "Bishal Adhikari, Moeen Ul Islam, Cheng Ouyang, Kodai Watanabe, Emma Lovell, Nuwan Wijewardane, Hussein Gharakhani, J. Alex Thomasson, and Dong Chen"
         title: "Addressing Operator Uncertainty in Autonomous Farming: An Exploratory Study of XR-Based Supervision and Handoff Workflows"
         venue: "MSU Graduate Student Research Symposium"
+
+  # ------------------------------ Alumni ------------------------------
+  - id: gaurab-wagle
+    name: "Gaurab Wagle"
+    group: alumni
+    photo: "https://raw.githubusercontent.com/DongChen06/DongChen06.github.io/master/_pages/gaurab.jpg"
+    photo_pos: "50% 30%"
+    role: "Remote research intern"
+    since: "Apr 2026"
+    until: "Nov 2026"
+    background: "Kathmandu University, Nepal"
+    email: "gw63041721@student.ku.edu.np"
+    focus: "Compact vision-language models for on-device crop health diagnosis"
+    publications:
+      - year: 2026
+        type: review
+        authors: "Gaurab Wagle, Bishal Adhikari, Jiajia Li, Xiaolei Huang, and Dong Chen*"
+        title: "PlantVLM-Edge: Quantized Vision-Language Models for On-Device Crop Health Diagnosis"
+        venue: "Submitted to Computers and Electronics in Agriculture"
+        url: "https://arxiv.org/abs/2611.03557"
+
+  - id: piyush-chaudhary
+    name: "Piyush Chaudhary"
+    group: alumni
+    photo: "https://raw.githubusercontent.com/DongChen06/DongChen06.github.io/master/_pages/Piyush_photo.jpg"
+    photo_pos: "50% 30%"
+    role: "Undergraduate researcher"
+    since: "Jan 2025"
+    until: "Sep 2026"
+    background: "B.S., Computer Science & Mathematics"
+    email: "pc942@msstate.edu"
+    focus: "Prompt-based vision for robot perception and navigation"
+    awards:
+      - date: "2025-08"
+        title: "Shackouls Research Fellowship"
+        event: "Mississippi State University"
+      - date: "2025-08"
+        title: "BCoE Undergraduate Research Award"
+        event: "Mississippi State University"
+    publications:
+      - year: 2026
+        type: poster
+        authors: "Piyush Chaudhary and Dong Chen*"
+        title: "Prompt-Based Semantic General-Purpose Vision System for Autonomous Robot Perception and Navigation"
+        venue: "MSU Undergraduate Research Symposium"
+
   - id: ranjan-subedi
     name: "Ranjan Subedi"
     group: alumni
