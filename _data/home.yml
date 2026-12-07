@@ -16,7 +16,7 @@ recent_news: 8
 
 # Figures shown in the header card. Update them by hand now and then.
 stats:
-  - value: "3,600+"
+  - value: "3,700+"
     label: "citations"
     url: "https://scholar.google.com/citations?user=dwvTqeUAAAAJ&hl=en"
   - value: "26"
