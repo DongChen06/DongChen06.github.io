@@ -148,7 +148,7 @@ students:
         type: presentation
         authors: "Moeen Ul Islam, Alex Thomasson, and Dong Chen"
         title: "Spatially Weighted Radiometric Calibration Using Automated Ground Control Points for UAV Agricultural Imagery"
-        venue: "MSU Undergraduate Research Symposium"
+        venue: "MSU Graduate Research Symposium"
       - year: 2026
         type: poster
         authors: "Bishal Adhikari, Moeen Ul Islam, Eric S. Michel, Jacob Dykes, Te-Ming Paul Tseng, Mary Love Tagert, and Dong Chen"
@@ -217,7 +217,7 @@ students:
         type: presentation
         authors: "Linyuan Wang and Dong Chen"
         title: "Raw-to-Orthomosaic Alignment and Mapping Pipeline (RAMP)"
-        venue: "MSU Undergraduate Research Symposium"
+        venue: "MSU Graduate Research Symposium"
       - year: 2026
         type: poster
         authors: "Linyuan Wang, Haibo Yao, Yanbo Huang, Te-Ming Tseng, Xin Sun, and Dong Chen"
@@ -286,7 +286,7 @@ students:
         type: poster
         authors: "Chamika Silva, Bishal Adhikari, Nuwan K. Wijewardane, Dong Chen, Raju Bheemanahalli, and Xin Zhang"
         title: "Design and Prototype a Modular Seeding End-Effector for Autonomous Precise Seeding"
-        venue: "MSU Undergraduate Research Symposium"
+        venue: "MSU Graduate Research Symposium"
       - year: 2026
         type: poster
         authors: "Bishal Adhikari, Moeen Ul Islam, Eric S. Michel, Jacob Dykes, Te-Ming Paul Tseng, Mary Love Tagert, and Dong Chen"
