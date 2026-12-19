@@ -79,6 +79,12 @@ redirect_from:
 .grp .grp-alum h4{margin:0 0 .2em;font-size:1em;color:var(--m)}
 .grp .grp-alum p{margin:0 0 .25em;font-size:.82em;line-height:1.4;color:#444}
 .grp-nw{white-space:nowrap}
+/* conference map */
+.grp-map{margin:0 0 1.2em;padding:1em 1em .7em;border:1px solid var(--line);border-radius:12px;background:#fff}
+.grp .grp-map img{display:block;width:100%;height:auto;margin:0}
+.grp-map figcaption{margin:.5em 0 0;font-size:.78em;color:var(--mut)}
+.grp-map figcaption span{color:var(--m)}
+
 .grp .grp-alum .grp-now{color:var(--m);font-weight:600}
 .grp .grp-alum .grp-list{grid-column:1/-1;border-top:1px solid var(--line)}
 .grp .grp-alum .grp-list li{font-size:.8em;grid-template-columns:3.2em minmax(0,1fr)}
@@ -109,6 +115,24 @@ redirect_from:
 <li><i class="fas fa-trophy" aria-hidden="true"></i><div><strong>{{ a.title }}</strong><br>{{ a.event }} · {% if d.size > 1 %}{% assign mi = d[1] | plus: 0 | minus: 1 %}{{ months[mi] }} {% endif %}{{ d[0] }}{% if a.members %}<br><span class="grp-meta">{{ a.members }}</span>{% endif %}</div></li>
 {%- endfor -%}
 </ul>
+{%- endif %}
+
+{%- assign confs = "" | split: "" -%}
+{%- for s in g.students -%}{%- for c in s.conferences -%}
+{%- assign k = c.date | append: "|" | append: c.name | append: "|" | append: c.location -%}
+{%- assign confs = confs | push: k -%}
+{%- endfor -%}{%- endfor -%}
+{%- assign confs = confs | uniq | sort | reverse -%}
+{%- assign past = 0 -%}{%- assign cities = "" | split: "" -%}
+{%- for k in confs -%}{%- assign kp = k | split: "|" -%}{%- if kp[0] <= now -%}{%- assign past = past | plus: 1 -%}{%- assign cities = cities | push: kp[2] -%}{%- endif -%}{%- endfor -%}
+{%- assign cities = cities | uniq -%}
+{%- if confs.size > 0 %}
+<h2 class="grp-h2">Where We’ve Presented</h2>
+<p>Our students share their work at conferences across the country: {{ past }} conferences in {{ cities.size }} cities so far, with more on the way.</p>
+<figure class="grp-map">
+<img src="{{ '/images/conference-map.svg' | relative_url }}" alt="Map of the United States marking conference cities: {{ cities | join: '; ' }}" width="1050" height="600" loading="lazy">
+<figcaption><span class="grp-nw"><span>★</span> Home: Mississippi State University, Starkville, MS</span> &nbsp;·&nbsp; <span class="grp-nw"><span>●</span> Conference city</span></figcaption>
+</figure>
 {%- endif %}
 
 <h2 class="grp-h2">Current Members</h2>
